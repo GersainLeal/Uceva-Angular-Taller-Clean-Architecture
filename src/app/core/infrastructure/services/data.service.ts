@@ -1,8 +1,8 @@
 import { HttpClient } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
-import { faker } from '@faker-js/faker';
 import { Observable, of } from "rxjs";
 import { environment } from "../../../../environments/environment";
+import { Category, CategoryArea } from '../../domain/models/category.model';
 import { Product, ProductCategory } from "../../domain/models/product.model";
 import { User, UserEngineering } from "../../domain/models/user.model";
 import { Book, BookGenre } from "../../domain/models/book.model";
@@ -72,11 +72,11 @@ export class DataService {
         for(let i = 1 ; i <= countUsers ; i++){
             users.push({
                 id: i,
-                name: faker.person.firstName(),
-                lastName: faker.person.lastName(),
-                age: faker.number.int({ min: 18, max: 65 }),
-                email: faker.internet.email(),
-                engineering: faker.helpers.arrayElement(userEngineerings),
+                name: this.pickByIndex(this.firstNames, i),
+                lastName: this.pickByIndex(this.lastNames, i),
+                age: 18 + (i % 48),
+                email: `user${i}@uceva.edu.co`,
+                engineering: this.pickByIndex(userEngineerings, i),
             })
         }
 
@@ -100,14 +100,49 @@ export class DataService {
         for(let i = 1; i <= countProducts ; i++){
             products.push({
                 id: i,
-                name: faker.commerce.productName(),
-                price: Number(
-                    faker.commerce.price({ min: 1, max: 100, dec: 2 })
-                ),
-                category: faker.helpers.arrayElement(productCategories),
+                name: `Producto ${i}`,
+                price: Number((10 + i * 7.5).toFixed(2)),
+                category: this.pickByIndex(productCategories, i),
             })
         }
         return of(products);
+    }
+
+    /**
+     * Obtiene el listado de categorías desde datos locales simulados.
+     *
+     * @remarks
+     * Genera categorías locales con datos simulados sin hacer peticiones al servidor.
+     * Útil para desarrollo, testing y demostración sin dependencias externas.
+     *
+     * @param countCategories - Cantidad de categorías a solicitar
+     * @returns Observable que emite un arreglo de {@link Category}
+     *
+     * @example
+     * ```ts
+     * this.dataService.getAllCategoriesLocal(10).subscribe(categories => {
+     *   console.log(categories);
+     * });
+     * ```
+     */
+    getAllCategoriesLocal(countCategories: number): Observable<Category[]> {
+        const categories: Category[] = [];
+        const categoryAreas: CategoryArea[] = [
+            'Technology',
+            'Health',
+            'Finance',
+            'Education',
+        ];
+
+        for (let i = 1; i <= countCategories; i++) {
+            categories.push({
+                id: i,
+                name: `Categoria ${i}`,
+                area: this.pickByIndex(categoryAreas, i),
+            });
+        }
+
+        return of(categories);
     }
 
     /**
@@ -153,6 +188,26 @@ export class DataService {
      */
     getAllProductsNode(countProducts: number): Observable<Product[]> {
         return this.httpClient.get<Product[]>(`${this.nodeUrl}/products/${countProducts}`);
+    }
+
+    /**
+     * Obtiene el listado de categorías desde el backend Node.js.
+     *
+     * @remarks
+     * Realiza una petición HTTP GET al endpoint `/categories/{countCategories}`.
+     *
+     * @param countCategories - Cantidad de categorías a solicitar
+     * @returns Observable que emite un arreglo de {@link Category}
+     *
+     * @example
+     * ```ts
+     * this.dataService.getAllCategoriesNode(10).subscribe(categories => {
+     *   console.log(categories);
+     * });
+     * ```
+     */
+    getAllCategoriesNode(countCategories: number): Observable<Category[]> {
+        return this.httpClient.get<Category[]>(`${this.nodeUrl}/categories/${countCategories}`);
     }
 
     /**
@@ -270,6 +325,30 @@ export class DataService {
      */
     getAllBooksSpringBoot(countBooks: number): Observable<Book[]> {
         return this.httpClient.get<Book[]>(`${this.springBootUrl}/books/${countBooks}`);
+     * Obtiene el listado de categorías desde el backend SpringBoot.
+     *
+     * @remarks
+     * Realiza una petición HTTP GET al endpoint `/categories/{countCategories}`.
+     *
+     * @param countCategories - Cantidad de categorías a solicitar
+     * @returns Observable que emite un arreglo de {@link Category}
+     *
+     * @example
+     * ```ts
+     * this.dataService.getAllCategoriesSpringBoot(10).subscribe(categories => {
+     *   console.log(categories);
+     * });
+     * ```
+     */
+    getAllCategoriesSpringBoot(countCategories: number): Observable<Category[]> {
+        return this.httpClient.get<Category[]>(`${this.springBootUrl}/categories/${countCategories}`);
+    }
+
+    private firstNames = ['Ana', 'Luis', 'Sofia', 'Carlos', 'Maria'];
+    private lastNames = ['Garcia', 'Lopez', 'Martinez', 'Hernandez', 'Perez'];
+
+    private pickByIndex<T>(items: T[], index: number): T {
+        return items[(index - 1) % items.length];
     }
 
 }

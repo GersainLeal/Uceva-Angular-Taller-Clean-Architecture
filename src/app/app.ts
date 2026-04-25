@@ -60,6 +60,7 @@ export class App {
       { text: 'Usuarios', url: '/users' },
       { text: 'Productos', url: '/products' },
       { text: 'Libros', url: '/books' },
+      { text: 'Categorias', url: '/categories' },
     ]
   };
 }

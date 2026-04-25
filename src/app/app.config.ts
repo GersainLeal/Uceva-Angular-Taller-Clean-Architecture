@@ -5,6 +5,10 @@ import { routes } from './app.routes';
 import { ProductRepository } from './core/domain/repositories/product.repository';
 import { UserRepository } from './core/domain/repositories/user.repository';
 import { BookRepository } from './core/domain/repositories/book.repository';
+import { CategoryRepository } from './core/domain/repositories/category.repository';
+import { CategoryNodeRepositoryImpl } from './core/infrastructure/repositories/node-implementation/category-node.repository.impl';
+import { CategorySpringBootRepositoryImpl } from './core/infrastructure/repositories/springboot-implementation/category-springboot.repository.impl';
+import { CategoryLocalRepositoryImpl } from './core/infrastructure/repositories/local-implementation/category-local.repository.impl';
 import { ProductNodeRepositoryImpl } from './core/infrastructure/repositories/node-implementation/product-node.repository.impl';
 import { UserNodeRepositoryImpl } from './core/infrastructure/repositories/node-implementation/user-node.repository.impl';
 import { BookNodeRepositoryImpl } from './core/infrastructure/repositories/node-implementation/book-node.repository.impl';
@@ -43,19 +47,21 @@ export const appConfig: ApplicationConfig = {
   providers: [
 
     //Local Providers
-    { provide: UserRepository, useClass: UserLocalRepositoryImpl },
     { provide: ProductRepository, useClass: ProductLocalRepositoryImpl },
     { provide: BookRepository, useClass: BookLocalRepositoryImpl },
+    { provide: CategoryRepository, useClass: CategoryLocalRepositoryImpl },
     
     //Node Providers
     //{ provide: UserRepository, useClass: UserNodeRepositoryImpl },
     //{ provide: ProductRepository, useClass: ProductNodeRepositoryImpl },
     //{ provide: BookRepository, useClass: BookNodeRepositoryImpl },
+    //{ provide: CategoryRepository, useClass: CategoryNodeRepositoryImpl },
 
     //SpringBoot Providers
-    //{ provide: UserRepository, useClass: UserSpringBootRepositoryImpl },
+    { provide: UserRepository, useClass: UserSpringBootRepositoryImpl },
     //{ provide: ProductRepository, useClass: ProductSpringBootRepositoryImpl },
     //{ provide: BookRepository, useClass: BookSpringBootRepositoryImpl },
+    //{ provide: CategoryRepository, useClass: CategorySpringBootRepositoryImpl },
 
     /**
      * Proveedor de listeners globales de errores del navegador.

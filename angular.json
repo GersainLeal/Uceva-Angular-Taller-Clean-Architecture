@@ -81,6 +81,6 @@
     }
   },
   "cli": {
-    "analytics": false
+    "analytics": "505ea8b1-8741-4933-8d37-fa553af1c57f"
   }
 }
