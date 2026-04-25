@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { UsersPage } from './presentation/pages/users/users.page';
 import { ProductsPage } from './presentation/pages/products/products.page';
+import { BooksPage } from './presentation/pages/books/books.page';
 import { CategoriesPage } from './presentation/pages/categories/categories.page';
 
 /**
@@ -17,6 +18,7 @@ import { CategoriesPage } from './presentation/pages/categories/categories.page'
  *
  * @see {@link UsersPage}
  * @see {@link ProductsPage}
+ * @see {@link BooksPage}
  */
 export const routes: Routes = [
 
@@ -39,6 +41,13 @@ export const routes: Routes = [
   { path: 'products', component: ProductsPage },
 
   /**
+   * Ruta de libros.
+   *
+   * @remarks
+   * Renderiza el componente `BooksPage`, encargado
+   * de mostrar y gestionar el listado de libros.
+   */
+  { path: 'books', component: BooksPage },
    * Ruta de categorias.
    */
   { path: 'categories', component: CategoriesPage },

@@ -5,6 +5,7 @@ import { environment } from "../../../../environments/environment";
 import { Category, CategoryArea } from '../../domain/models/category.model';
 import { Product, ProductCategory } from "../../domain/models/product.model";
 import { User, UserEngineering } from "../../domain/models/user.model";
+import { Book, BookGenre } from "../../domain/models/book.model";
 
 /**
  * Servicio de infraestructura para obtención de datos.
@@ -255,6 +256,75 @@ export class DataService {
     }
 
     /**
+     * Obtiene el listado de libros desde datos locales simulados.
+     *
+     * @param countBooks - Cantidad de libros a solicitar
+     * @returns Observable que emite un arreglo de {@link Book}
+     */
+    getAllBooksLocal(countBooks: number): Observable<Book[]> {
+        const books: Book[] = [];
+        const bookGenres: BookGenre[] = [
+            'Ficción',
+            'No Ficción',
+            'Ciencia Ficción',
+            'Fantasía',
+            'Misterio'
+        ];
+        for(let i = 1; i <= countBooks ; i++){
+            books.push({
+                id: i,
+                title: faker.book.title(),
+                author: faker.book.author(),
+                price: Number(
+                    faker.commerce.price({ min: 10000, max: 100000, dec: 0 })
+                ),
+                genre: faker.helpers.arrayElement(bookGenres),
+                year: faker.number.int({ min: 1900, max: 2024 }),
+            })
+        }
+        return of(books);
+    }
+
+    /**
+     * Obtiene el listado de libros desde el backend Node.js.
+     *
+     * @remarks
+     * Realiza una petición HTTP GET al endpoint
+     * `/books/{countBooks}`.
+     *
+     * @param countBooks - Cantidad de libros a solicitar
+     * @returns Observable que emite un arreglo de {@link Book}
+     *
+     * @example
+     * ```ts
+     * this.dataService.getAllBooksNode(5).subscribe(books => {
+     *   console.log(books);
+     * });
+     * ```
+     */
+    getAllBooksNode(countBooks: number): Observable<Book[]> {
+        return this.httpClient.get<Book[]>(`${this.nodeUrl}/books/${countBooks}`);
+    }
+
+    /**
+     * Obtiene el listado de libros desde el backend SpringBoot.
+     *
+     * @remarks
+     * Realiza una petición HTTP GET al endpoint
+     * `/books/{countBooks}`.
+     *
+     * @param countBooks - Cantidad de libros a solicitar
+     * @returns Observable que emite un arreglo de {@link Book}
+     *
+     * @example
+     * ```ts
+     * this.dataService.getAllBooksSpringBoot(5).subscribe(books => {
+     *   console.log(books);
+     * });
+     * ```
+     */
+    getAllBooksSpringBoot(countBooks: number): Observable<Book[]> {
+        return this.httpClient.get<Book[]>(`${this.springBootUrl}/books/${countBooks}`);
      * Obtiene el listado de categorías desde el backend SpringBoot.
      *
      * @remarks
