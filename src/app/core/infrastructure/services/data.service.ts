@@ -1,5 +1,6 @@
 import { HttpClient } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
+import { faker } from '@faker-js/faker';
 import { Observable, of } from "rxjs";
 import { environment } from "../../../../environments/environment";
 import { Category, CategoryArea } from '../../domain/models/category.model';
@@ -325,6 +326,9 @@ export class DataService {
      */
     getAllBooksSpringBoot(countBooks: number): Observable<Book[]> {
         return this.httpClient.get<Book[]>(`${this.springBootUrl}/books/${countBooks}`);
+    }
+
+    /**
      * Obtiene el listado de categorías desde el backend SpringBoot.
      *
      * @remarks

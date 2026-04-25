@@ -48,6 +48,8 @@ export const routes: Routes = [
    * de mostrar y gestionar el listado de libros.
    */
   { path: 'books', component: BooksPage },
+
+  /**
    * Ruta de categorias.
    */
   { path: 'categories', component: CategoriesPage },
